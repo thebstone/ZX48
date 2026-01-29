@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM CRITICAL FAILURE</title>
+    <style>
+        body { 
+            background-color: #000; color: #f00; 
+            font-family: 'Courier New', Courier, monospace; 
+            margin: 0; padding: 20px; overflow: hidden; text-align: left;
+        }
+        #timer { font-size: 60px; text-align: center; color: yellow; margin-bottom: 20px; }
+        .log { font-size: 12px; margin-bottom: 5px; }
+        .danger { color: white; background: red; padding: 2px; }
+        
+        /* شاشة الرعب */
+        #jumpscare {
+            display: none; position: fixed; top: 0; left: 0; 
+            width: 100%; height: 100%; background: black;
+            z-index: 9999; justify-content: center; align-items: center;
+        }
+        #jumpscare img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body onclick="activateChaos()">
+
+    <div id="main-ui">
+        <div id="timer">30</div>
+        <div id="console">>> نظام الحماية: مُعطل <br> >> اضغط لتسريع عملية سحب البيانات...</div>
+    </div>
+
+    <div id="jumpscare">
+        <img src="https://m.media-amazon.com/images/I/71Yy36qW6KL._AC_SL1500_.jpg" alt="BOOM">
+    </div>
+
+    <script>
+        let timeLeft = 30;
+        let isActive = false;
+
+        function activateChaos() {
+            if (isActive) return;
+            isActive = true;
+
+            // 1. بدء العد التنازلي والاهتزاز المتكرر
+            const countdown = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = timeLeft;
+                
+                // اهتزاز الهاتف (يعمل بقوة على أجهزة شاومي)
+                if (navigator.vibrate) navigator.vibrate(150);
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    triggerVisualBoom();
+                }
+            }, 1000);
+
+            // 2. سجلات الاختراق الوهمية
+            const logs = [
+                "ACCESSING: Private_Gallery", "COPYING: Contact_List", 
+                "BYPASSING: System_Firewall", "INJECTING: Remote_Access_Tool", 
+                "SYNCING: Cloud_Backup_Data"
+            ];
+            
+            let logIndex = 0;
+            const logInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    const line = document.createElement('div');
+                    line.className = 'log';
+                    line.innerHTML = `<span class="danger">[CRITICAL]</span> ${logs[logIndex % logs.length]}... DONE`;
+                    document.getElementById('console').appendChild(line);
+                    logIndex++;
+                    // مسح الأسطر القديمة ليبقى الشكل مرتباً
+                    if(logIndex > 12) document.getElementById('console').firstChild.remove();
+                } else {
+                    clearInterval(logInterval);
+                }
+            }, 700);
+
+            // 3. فتح صفحات عشوائية لزيادة التوتر
+            const popups = setInterval(() => {
+                if (timeLeft > 5) {
+                    window.open("https://www.google.com", "_blank");
+                } else {
+                    clearInterval(popups);
+                }
+            }, 5000);
+        }
+
+        function triggerVisualBoom() {
+            const jumpscare = document.getElementById('jumpscare');
+            jumpscare.style.display = 'flex';
+
+            // اهتزاز عنيف جداً عند ظهور الصورة
+            if (navigator.vibrate) navigator.vibrate([1000, 200, 1000, 200, 1000, 200, 2000]);
+
+            // إخفاء الصورة بعد 4 ثوانٍ
+            setTimeout(() => {
+                jumpscare.style.display = 'none';
+                document.body.innerHTML = "<h1 style='color:lime; text-align:center; margin-top:100px;'>DATA UPLOADED SUCCESSFULLY ✅</h1><p style='color:white; text-align:center;'>تم نقل جميع بياناتك إلى الخادم السري.</p>";
+                document.body.style.backgroundColor = "black";
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
